@@ -126,7 +126,6 @@ trait Templates_Components {
     // Button
     public static function button() {
         $settings = self::getSettings();
-
         $label     = !empty( $settings['button_label'] ) ?  $settings['button_label'] : esc_html__( 'Buy Now', 'enteraddons' );
         echo \Enteraddons\Classes\Helper::getElementorLinkHandler( $settings['button_link'], $label, 'ea-h-pricing-btn');
     }
