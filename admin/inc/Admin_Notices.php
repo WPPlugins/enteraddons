@@ -136,10 +136,12 @@ class Admin_Notices{
 					<div class="promo-notice-content" style="margin-bottom: 12px;">
 						<?php 
 						if( !empty( $data['promotion_notices_meta']['title_Top'] ) ) {
+                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							echo '<h2>'.\Enteraddons\Classes\Helper::allowFormattingTagHtml( $data['promotion_notices_meta']['title_Top'] ).'</h2>';
 						}
 						//
 						if( !empty( $data['promotion_notices_meta']['title_bottom'] ) ) {
+                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 							echo '<h4>'.\Enteraddons\Classes\Helper::allowFormattingTagHtml( $data['promotion_notices_meta']['title_bottom'] ).'</h4>';
 						}
 						?>

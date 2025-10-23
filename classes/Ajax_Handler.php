@@ -23,6 +23,13 @@ if( !class_exists('Ajax_Handler') ) {
 		}
 
 		public static function mailchimp_ajax_maping() {
+
+            if( !isset( $_POST['nonce_id'] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce_id'] ) ), 'enteraddons_newsletter_nonce_action'  ) ) {
+                echo wp_json_encode( [ 'status' => false, 'type' => 'danger', 'msg' => esc_html__( 'Invalid request.', 'enteraddons' ) ] );
+	        	wp_die();
+            }
+
+
 			$msg = [];
 			$getKey = get_option(ENTERADDONS_OPTION_KEY);
 
@@ -35,14 +42,14 @@ if( !class_exists('Ajax_Handler') ) {
 
 			// List Id Check 
 			if( !empty( $_POST['list_id'] ) ) {
-				$listid = sanitize_text_field( $_POST['list_id'] );
+				$listid = sanitize_text_field( wp_unslash( $_POST['list_id'] ) );
 			} else {
 				echo wp_json_encode( [ 'status' => false, 'type' => 'danger', 'msg' => esc_html__( 'Mailchimp list ID missing.', 'enteraddons' ) ] );
 				wp_die();
 			}
 			// Mail Id Check
-	        if( !empty( $_POST['email'] ) && filter_var( $_POST['email'], FILTER_VALIDATE_EMAIL ) ){
-	        	$email = sanitize_email( $_POST['email'] );
+	        if( !empty( $_POST['email'] ) && filter_var( wp_unslash( $_POST['email'] ), FILTER_VALIDATE_EMAIL ) ){
+	        	$email = sanitize_email( wp_unslash( $_POST['email'] ) );
 	        } else {
 	        	echo wp_json_encode( [ 'status' => false, 'type' => 'danger', 'msg' => esc_html__( 'Please enter valid mail ID.', 'enteraddons' ) ] );
 	        	wp_die();
