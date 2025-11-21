@@ -154,7 +154,7 @@ class Admin_Notices{
 				}
 				//
 				if( !empty( $data['promotion_notices_meta']['promo_img'] ) ) {
-					echo '<div class="content-right"><img src="'.esc_url( $data['promotion_notices_meta']['promo_img'] ).'" /></div>';
+					echo '<div class="content-right"><a target="_blank" href="'.esc_url( $data['promotion_notices_meta']['btn_url'] ?? '' ).'"><img src="'.esc_url( $data['promotion_notices_meta']['promo_img'] ).'" /></a></div>';
 				}
 				?>
 				
