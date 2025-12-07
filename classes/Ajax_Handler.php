@@ -68,7 +68,7 @@ if( !class_exists('Ajax_Handler') ) {
                 // Payload
                 $body = [
                     "email_address" => $email,
-                    "status"        => "subscribed",
+                    "status"        => "pending",
                 ];
 
                 // API request using wp_remote_post()
@@ -96,8 +96,8 @@ if( !class_exists('Ajax_Handler') ) {
                 }
                 
                 // Mailchimp success
-                if (!empty($api_result->status) && $api_result->status == 'subscribed') {
-                    $msg = [ 'status' => true, 'type' => 'success', 'msg' => esc_html__( 'Thank you, you have been added to our mailing list.', 'enteraddons' ) ];
+                if (!empty($api_result->status) && $api_result->status == 'pending') {
+                    $msg = [ 'status' => true, 'type' => 'success', 'msg' => esc_html__( 'Thank you! Please check your email to confirm your subscription.', 'enteraddons' ) ];
                 }
 
 			}  else {
