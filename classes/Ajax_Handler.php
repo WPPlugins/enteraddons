@@ -19,7 +19,7 @@ if( !class_exists('Ajax_Handler') ) {
 		function __construct() {
 
 			add_action('wp_ajax_mailchimp_action_fire', [__CLASS__, 'mailchimp_ajax_maping'] );
-			add_action('wp_ajax_noprev_mailchimp_action_fire', [__CLASS__, 'mailchimp_ajax_maping']);
+			add_action('wp_ajax_nopriv_mailchimp_action_fire', [__CLASS__, 'mailchimp_ajax_maping']);
 		}
 
 		public static function mailchimp_ajax_maping() {
