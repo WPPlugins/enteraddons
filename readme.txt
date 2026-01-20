@@ -5,8 +5,8 @@ Tags: elementor addons, elementor widget, elements, addons, elementor
 Requires PHP: 7.4
 Requires at least: 6.5
 Tested up to: 6.9
-Version: 2.3.2
-Stable tag: 2.3.2
+Version: 2.3.3
+Stable tag: 2.3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -160,6 +160,9 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 
 == Change log ==
+
+= 2.3.3 =
+- Fixed CSRF vulnerable issue
 
 = 2.3.2 =
 - Fixed counter widget color option not working issue
