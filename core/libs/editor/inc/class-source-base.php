@@ -57,6 +57,7 @@ class Library_Source extends Source_Base {
 		$data = $getdata[0];
 
 		$data['content'] = $this->replace_elements_ids( $data['content'] );
+
 		$data['content'] = $this->process_export_import_content( $data['content'], 'on_import' );
 
 		$post_id  = $getdata[1];
