@@ -73,6 +73,22 @@ class Advanced_List extends Widget_Base {
             ]
         );
         $this->add_responsive_control(
+            'item_width',
+            [
+                'label' => esc_html__( 'Item Width', 'enteraddons' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'auto' => esc_html__( 'Auto', 'enteraddons' ),
+                    '100%' => esc_html__( '100%', 'enteraddons' ),
+                ],
+                'default' => 'auto',
+                'selectors' => [
+                    '{{WRAPPER}} .ea-list-top-wrap .ea-list-wrap li' => 'width: {{VALUE}} !important;',
+                    '{{WRAPPER}} .ea-list-top-wrap .ea-list-wrap li a' => 'width: {{VALUE}} !important;',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
             'list_item_gap',
             [
                 'label' => esc_html__( 'Item Gap', 'enteraddons' ),
@@ -461,6 +477,32 @@ class Advanced_List extends Widget_Base {
             'enteraddons_list_style_settings', [
                 'label' => esc_html__( 'List Icon Style', 'enteraddons' ),
                 'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->add_responsive_control(
+            'icon_order',
+            [
+                'label' => esc_html__( 'Alignment', 'enteraddons' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Top', 'enteraddons' ),
+                        'icon' => 'eicon-v-align-top',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'enteraddons' ),
+                        'icon' => 'eicon-v-align-middle',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'Bottom', 'enteraddons' ),
+                        'icon' => 'eicon-v-align-bottom',
+                    ],
+                ],
+                'default' => 'center',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .ea-list-top-wrap .ea-list-wrap li' => 'align-items: {{VALUE}} ',
+                ],
             ]
         );
         $this->add_responsive_control(

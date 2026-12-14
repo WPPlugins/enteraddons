@@ -38,6 +38,7 @@ class Assets_Cache {
 	public function getUploadDir() {
 
 		$upload_dir 	   = wp_upload_dir();
+        
 		self::$upload_path = trailingslashit( $upload_dir['basedir'] );
 		self::$upload_url  = trailingslashit( $upload_dir['baseurl'] );	
 	}

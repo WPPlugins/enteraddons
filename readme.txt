@@ -5,8 +5,8 @@ Tags: elementor addons, elementor widget, elements, addons, elementor
 Requires PHP: 7.4
 Requires at least: 6.9
 Tested up to: 7.0
-Version: 2.3.4
-Stable tag: 2.3.4
+Version: 2.3.5
+Stable tag: 2.3.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -161,6 +161,14 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 
 == Change log ==
+
+= 2.3.5 =
+
+ - Fixed accordion gallery escaping issue
+ - Added alignment option in advanced list widget
+ - Fixed advanced list widget CSS issue
+ - Fixed some issues
+
 
 = 2.3.4 =
 - Fixed WordPress 7.0 compatibility issue

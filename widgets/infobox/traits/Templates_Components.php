@@ -25,15 +25,20 @@ trait Templates_Components
         $settings = self::getSettings();
 
         $iconDivider = !empty($settings['icon_divider']) && $settings['icon_divider'] == 'yes' ? ' icon-divider' : '';
-        $iconType = !empty($settings['icon_type']) && $settings['icon_type'] != 'img' ? ' info-icon' : ' info-img';
+
+        //$iconType = !empty($settings['icon_type']) && $settings['icon_type'] != 'img' ? ' info-icon' : ' info-img';
+        $iconType = !empty($settings['icon_type']) ? $settings['icon_type'] : 'icon';
+
         $altText = \Elementor\Control_Media::get_image_alt($settings['image']);
 
-        echo '<div class="enteraddons-info-box-icon' . esc_attr($iconType . $iconDivider) . '">';
+        echo '<div class="enteraddons-info-box-icon ' . esc_attr('info-'.$iconType . $iconDivider) . '">';
 
-        if ($settings['icon_type'] != 'img') {
+        if ($iconType == 'icon') {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo \Enteraddons\Classes\Helper::getElementorIcon($settings['icon']);
-        } else {
+        }
+
+        if( $iconType == 'img'  ) {
             $normalImgClass = '';
             // Hover image icon
             if (!empty($settings['hover_image']['url'])) {
@@ -46,8 +51,18 @@ trait Templates_Components
             echo '<img class="' . esc_attr($normalImgClass) . '" src="' . esc_url($settings['image']['url']) . '" class="svg" alt="' . esc_attr($altText) . '">';
 
         }
+        //
+        if( $iconType == 'text' ) {
+            self::text_icon();
+        }
 
         echo '</div>';
+    }
+
+    protected static function text_icon()
+    {
+        $settings = self::getSettings();
+        echo '<div class="enteraddons-info-box-inner-text-icon">' . esc_html( $settings['icon_text'] ?? '' ) . '</div>';
     }
 
     protected static function title()

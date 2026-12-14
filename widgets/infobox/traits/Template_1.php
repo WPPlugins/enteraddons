@@ -31,7 +31,10 @@ trait Template_1 {
                     echo '<div class="infobox-card-ribbon">'.esc_html( $settings['infobox_ribbon_title'] ).'</div>';
                 }
                 //Icon
-                self::icon();
+                if( 'yes' == $settings['icon_active'] ) {
+                    self::icon();
+                }
+                
                 // Content
                 ?>
                 <div class="enteraddons-info-box-content">

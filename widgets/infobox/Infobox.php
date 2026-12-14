@@ -110,6 +110,17 @@ class Infobox extends Widget_Base
             ]
         );
         $this->add_control(
+            'icon_active',
+            [
+                'label' => esc_html__('Show Icon', 'enteraddons'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('Show', 'enteraddons'),
+                'label_off' => esc_html__('Hide', 'enteraddons'),
+                'return_value' => 'yes',
+                'default' => 'yes',
+            ]
+        );
+        $this->add_responsive_control(
             'infobox_icon_position',
             [
                 'label' => esc_html__('Icon Position', 'enteraddons'),
@@ -135,7 +146,7 @@ class Infobox extends Widget_Base
                     'flex-end' => esc_html__('Bottom', 'enteraddons'),
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon' => 'align-items: {{VALUE}};'
+                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box' => 'align-items: {{VALUE}};'
                 ],
             ]
         );
@@ -148,7 +159,21 @@ class Infobox extends Widget_Base
                 'options' => [
                     'icon' => esc_html__('Icon', 'enteraddons'),
                     'img' => esc_html__('Image', 'enteraddons'),
+                    'text' => esc_html__('Text', 'enteraddons'),
                 ],
+            ]
+        );
+        $this->add_control(
+            'icon_text',
+            [
+                'label' => esc_html__('Text', 'enteraddons'),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'condition' => ['icon_type' => 'text'],
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'label_block' => true,
+                'default' => esc_html__('Step 1', 'enteraddons')
             ]
         );
         $this->add_control(
@@ -203,6 +228,8 @@ class Infobox extends Widget_Base
             ]
         );
         $this->end_controls_section(); // End Infobox Icon
+        
+
         // ----------------------------------------  Infobox Ribbon ------------------------------
         $this->start_controls_section(
             'enteraddons_infobox_ribbon',
@@ -836,7 +863,7 @@ class Infobox extends Widget_Base
             'enteraddons_infobox_icon_settings',
             [
                 'label' => esc_html__('Icon', 'enteraddons'),
-                'condition' => ['icon_type' => 'icon'],
+                'condition' => ['icon_type' => ['icon', 'text']],
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -855,6 +882,7 @@ class Infobox extends Widget_Base
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon i' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon.info-text' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -879,9 +907,45 @@ class Infobox extends Widget_Base
                     'unit' => '%',
                     'size' => '',
                 ],
+                'condition' => ['icon_type' => 'icon'],
                 'selectors' => [
                     '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon img' => 'width: {{SIZE}}{{UNIT}};'
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'text_icon_size_typography',
+                'condition' => ['icon_type' => 'text'],
+                'label' => esc_html__('Typography', 'enteraddons'),
+                'selector' => '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon.info-text',
+            ]
+        );
+        $this->add_responsive_control(
+            'text_icon_alignment',
+            [
+                'label' => esc_html__('Text Alignment', 'enteraddons'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'start' => [
+                        'title' => esc_html__('Left', 'enteraddons'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__('Center', 'enteraddons'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'end' => [
+                        'title' => esc_html__('Right', 'enteraddons'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon.info-text' => 'justify-content: {{VALUE}} !important',
                 ],
             ]
         );
@@ -907,7 +971,7 @@ class Infobox extends Widget_Base
                     'size' => '',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon' => 'width: {{SIZE}}{{UNIT}};'
                 ],
             ]
         );
@@ -933,7 +997,7 @@ class Infobox extends Widget_Base
                     'size' => '',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box-icon' => 'height: {{SIZE}}{{UNIT}};'
                 ],
             ]
         );
@@ -1014,7 +1078,8 @@ class Infobox extends Widget_Base
                 'label' => esc_html__('Icon Color', 'enteraddons'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box:hover .enteraddons-info-box-icon i' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .enteraddons-wid-con .enteraddons-info-box:hover .enteraddons-info-box-icon i' => 'color: {{VALUE}}'
+
                 ],
             ]
         );

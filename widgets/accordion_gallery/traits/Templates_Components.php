@@ -38,7 +38,7 @@ trait Templates_Components {
 
         if( !empty( $item['description'] ) ) {
             echo '<div class="ea-vg-description">';
-                echo '<p>'.esc_html( $item['description'] ).'</p>';
+                echo wpautop($item['description']);
             echo '</div>';
         }
     }
